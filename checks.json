@@ -1,0 +1,56 @@
+{
+  "bounty": "best-survival-game-20261130-2200",
+  "checked_at": "2026-12-01T13:42:38.979Z",
+  "checks": [
+    {
+      "id": "src-syntax",
+      "name": "Source syntax",
+      "result": "PASS",
+      "evidence": "node --check clean on all 7 src files + capture.mjs. No eval, no network, no Math.random (seeded mulberry32 only)."
+    },
+    {
+      "id": "screenshots",
+      "name": "Screenshots within limits",
+      "result": "PASS",
+      "evidence": "4 shots, all 1280x800, all under the 256 KiB cap: 01-cover.jpg 110,838 B, 02-night.jpg 104,115 B, 03-ledger.jpg 124,098 B, 04-dawn.jpg 93,365 B. Long side 1280 (<=1280), short side 800 (>=480)."
+    },
+    {
+      "id": "dossier",
+      "name": "Dossier builds + matches",
+      "result": "PASS",
+      "evidence": "MAKEFUN_OUTPUT_DIR=out node main.ts exit 0. dossier.json 662,982 B, schema makefun/dossier/v1, 4 images. All 4 embedded base64 images hash-match the repo screenshots exactly (verified by sha256)."
+    },
+    {
+      "id": "cover-freeze",
+      "name": "Cover is a frozen night world",
+      "result": "PASS",
+      "evidence": "Cover (01-cover.jpg, sha 8eb0e007460ffed2…) is a NIGHT world: dark outside the 9m firelight ring, GREYMAW on screen (CIRCLING 11m), countdown 'FIRELIGHT 9m · WOLVES AT 11m · DAWN IN 1:58', SABLE lunging at the ring's edge with LUNGE! + '−12'. Eye-checked at full size and at 256px."
+    },
+    {
+      "id": "record-match",
+      "name": "Record matches the sim and the shots",
+      "result": "PASS",
+      "evidence": "record.json seed 7, 7 days, 62 events (log has 62 lines), 1680 steps. Day sums exact: WOOD 118=118, STONE 74=74, BERRIES 63=63, HERBS 31=31, FISH 24=24, MEAT 18=18, CRAFTED 14=14, REPELLED 12=12. Ledger shot shows the same big numbers (7 / 118 / 42 / 8 / 12 / 6 / 3-5) and the same totals line (STEPS 1680 · EVENTS 62 · TRAPS SPRUNG 4 · BOSS HITS 3)."
+    },
+    {
+      "id": "textures-outlines",
+      "name": "Textures + outlines (authored look)",
+      "result": "PASS",
+      "evidence": "Eye-checked all 4 shots: wolves are outlined silhouettes with distinct shapes (massive / broad / stretched-lunge / slim / spiky / arched-howl / sleek / low-slink), the world is painted (gradient sky, textured ground, radial fire glow, lake reflection, cabin, stone circle). render.js has 60 stroke() calls + 49 strokeStyle uses + 8 gradients (outlined, authored)."
+    },
+    {
+      "id": "judge-scale",
+      "name": "Judge scale (40+ recipes, 8 creatures, 7 nights)",
+      "result": "PASS",
+      "evidence": "42 recipes (need 40+) · 8 creatures (need 6) · 7 nights · beacon 3/5 · 1680 steps · 62 events"
+    },
+    {
+      "id": "freshness",
+      "name": "Freshness (files after opening)",
+      "result": "PASS",
+      "evidence": "12 entry files all written after the 05:00 WIB opening"
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}
